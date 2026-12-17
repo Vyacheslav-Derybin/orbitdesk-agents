@@ -1,0 +1,10 @@
+# Copy to agent_config.yaml for local use; never commit the real file.
+planner:
+  agent_id: "<planner-uuid>"
+  api_key: "<planner-key>"
+executor:
+  agent_id: "<executor-uuid>"
+  api_key: "<executor-key>"
+reviewer:
+  agent_id: "<reviewer-uuid>"
+  api_key: "<reviewer-key>"
