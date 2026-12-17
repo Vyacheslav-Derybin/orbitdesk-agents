@@ -21,7 +21,26 @@ Static interactive demo (the same protocol, illustrated in the browser — no wa
 
 Repo: **https://github.com/Vyacheslav-Derybin/orbitdesk-agents**
 
-The real agents run locally with the OpenAI-compatible Band TypeScript SDK (`@band-ai/sdk` 4.0.0) and their own `BAND_AGENT_ID` / `BAND_API_KEY` credentials. Credentials are never committed.
+Demo video: [`docs/demo.mp4`](docs/demo.mp4) (48 s, shows the interactive demo and a live BAND room run; notes in [`docs/DEMO_VIDEO.md`](docs/DEMO_VIDEO.md)).
+
+The real agents run locally with the Band TypeScript SDK (`@band-ai/sdk` 4.0.0) and their own `BAND_AGENT_ID` / `BAND_API_KEY` credentials. Credentials are never committed.
+
+## Verified live run
+
+On 17 Dec 2026 we created three remote BAND agents (`@neuroexpertv.d/orbit-planner`, `@neuroexpertv.d/orbit-executor`, `@neuroexpertv.d/orbit-reviewer`) and ran each role as its own local process. Results from two real room runs:
+
+| Room | Request | Memo | Result |
+|---|---|---|---|
+| `50d973ac-c4f7-4f04-87bc-c992b0fb28a1` | Invoice Acme Studio for 125 XLM - landing page redesign | `OD-F5EA39AC` | APPROVED |
+| `2e471332-bfc5-4263-b641-b31bcc548910` | Invoice Northstar Studio for 240 XLM: analytics dashboard sprint | `OD-A5F69C66` | APPROVED |
+
+Screenshot of the first room: [`docs/band-room.png`](docs/band-room.png). The agent log line from the Reviewer is:
+
+```
+[reviewer] -> sent APPROVED to requester
+```
+
+No agent calls another agent directly: Planner mentions Executor, Executor mentions Reviewer, Reviewer mentions the requester. The room-creation and inspection helpers used by the operator are in `scripts/band_room.ts` and `scripts/band_room_watch.ts`.
 
 ## Agents and channels
 
@@ -79,7 +98,12 @@ It exercises the same `src/protocol.ts` functions as the agents: parse → plan 
 agent.ts              Band TypeScript SDK GenericAdapter + role router
 src/protocol.ts       request parser, amount normaliser, plan/invoice builders, reviewer, SEP-7 URI
 scripts/simulate.ts   local multi-agent transcript (no network/keys)
+scripts/run_agents.mjs  starts all three local agents from .env (logs in .logs/)
+scripts/stop_agents.mjs stops the local agents
+scripts/band_room.ts  operator helper: create room with Planner + Executor + Reviewer + human
+scripts/band_room_watch.ts  operator helper: list room participants and messages
 docs/index.html       static interactive live demo (GitHub Pages)
+docs/demo.mp4         demo video (interactive demo + live BAND room run)
 agent_config.example.yaml
 ```
 
@@ -92,7 +116,7 @@ agent_config.example.yaml
 - [x] ≥3 agents (Planner, Executor, Reviewer) plan, hand off and check work through BAND.
 - [x] Public GitHub repo with full source and README (this file).
 - [x] Live demo URL: https://vyacheslav-derybin.github.io/orbitdesk-agents/
-- [x] Demo video recorded from the running BAND room (see `docs/DEMO_VIDEO.md` and the submission upload).
+- [x] Demo video recorded from the running BAND room: [`docs/demo.mp4`](docs/demo.mp4) (see `docs/DEMO_VIDEO.md`).
 - [x] Model-agnostic: deterministic protocol; Band agents can run with any model; no required vendor key.
 - [x] MIT license.
 
